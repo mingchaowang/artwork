@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计小屋 · 我的灵感收藏夹</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fffdf9;
+      --paper: #ffffff;
+      --ink: #5a4a42;
+      --ink-soft: #9a887e;
+      --pink: #ffb3b3;
+      --pink-deep: #f58b8b;
+      --peach: #ffd9b7;
+      --mint: #bfe4d3;
+      --lilac: #d8c8f0;
+      --butter: #ffe9a9;
+      --line: #f0e4d8;
+      --shadow: 0 10px 30px rgba(160, 120, 100, 0.10);
+      --shadow-hover: 0 18px 40px rgba(160, 120, 100, 0.18);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+
+    body {
+      font-family: 'Nunito', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 217, 183, .30) 0 90px, transparent 92px),
+        radial-gradient(circle at 88% 12%, rgba(191, 228, 211, .28) 0 110px, transparent 112px),
+        radial-gradient(circle at 78% 82%, rgba(216, 200, 240, .22) 0 130px, transparent 132px);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ---------- header ---------- */
+    header { padding: 52px 0 34px; text-align: center; position: relative; }
+
+    .brand-mark {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--ink-soft); letter-spacing: .12em;
+      background: #fff; border: 1.5px dashed var(--line);
+      padding: 6px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'ZCOOL KuaiLe', 'PingFang SC', cursive;
+      font-size: clamp(38px, 6vw, 60px);
+      margin: 0; letter-spacing: .04em;
+      color: #6b554c;
+      text-shadow: 3px 3px 0 rgba(255, 179, 179, .55);
+    }
+    h1 .dot { color: var(--pink-deep); }
+
+    .subtitle { margin: 12px 0 0; color: var(--ink-soft); font-size: 15px; }
+
+    .doodle { position: absolute; pointer-events: none; opacity: .7; }
+    .doodle-1 { left: 3%; top: 58px; transform: rotate(-14deg); }
+    .doodle-2 { right: 4%; top: 80px; transform: rotate(12deg); }
+
+    .toolbar {
+      position: absolute; top: 24px; right: 24px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .btn {
+      border: none; border-radius: 999px; padding: 11px 20px;
+      font-weight: 700; font-size: 14px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--pink); color: #7a3b3b;
+      box-shadow: 0 6px 0 #f3a0a0, 0 10px 18px rgba(245, 139, 139, .25);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 0 #f3a0a0, 0 14px 22px rgba(245, 139, 139, .3); }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #f3a0a0; }
+    .btn-ghost { background: #fff; color: var(--ink-soft); border: 1.5px solid var(--line); }
+    .btn-ghost:hover { color: var(--ink); border-color: var(--pink); }
+    .btn-danger { background: #fff0f0; color: #c96b6b; border: 1.5px solid #ffdada; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    .user-chip {
+      font-size: 13px; color: var(--ink-soft);
+      background: #fff; border: 1.5px solid var(--line);
+      padding: 8px 14px; border-radius: 999px; max-width: 150px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* ---------- board ---------- */
+    .board-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 8px 0 22px; padding: 0 4px;
+    }
+    .board-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .board-head .count { color: var(--ink-soft); font-size: 13px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+      .toolbar { position: static; justify-content: center; margin-top: 20px; }
+      header { padding-top: 28px; }
+      .doodle { display: none; }
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden; cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      position: relative;
+    }
+    .card:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: var(--shadow-hover); border-color: var(--pink); }
+    .card:nth-child(3n+2) { --accent: var(--mint); }
+    .card:nth-child(3n+3) { --accent: var(--lilac); }
+    .card:nth-child(3n+1) { --accent: var(--peach); }
+    .card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+      background: var(--accent, var(--peach)); opacity: .8;
+    }
+
+    .card-cover {
+      height: 210px; background: #fffdf9;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+      border-bottom: 1.5px dashed var(--line);
+    }
+    .card-cover img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .cover-empty { text-align: center; color: #cbb9ad; }
+    .cover-empty svg { opacity: .55; }
+    .cover-empty span { display: block; font-size: 12px; margin-top: 6px; letter-spacing: .06em; }
+    .cover-name {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 34px 18px 13px;
+      background: linear-gradient(to top, rgba(74, 58, 50, .82), rgba(74, 58, 50, .38) 55%, transparent);
+      color: #fff; font-size: 17px; font-weight: 800; line-height: 1.35;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, .28);
+    }
+
+    .card-body { padding: 16px 20px 18px; }
+    .card-summary {
+      font-size: 13px; color: var(--ink-soft); line-height: 1.7; margin: 0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      min-height: 44px;
+    }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .tag {
+      font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      background: var(--accent, var(--peach)); color: #7a6256;
+    }
+
+    .card-owner-actions {
+      position: absolute; top: 10px; right: 10px; display: flex; gap: 6px;
+      opacity: 0; transition: opacity .2s ease;
+    }
+    .card:hover .card-owner-actions, .card:focus-within .card-owner-actions { opacity: 1; }
+    .card.sorting { outline: 2px dashed var(--pink); outline-offset: 3px; opacity: .6; }
+    .move-hint { font-size: 12px; color: var(--ink-soft); margin-left: 12px; }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,.92); box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      display: grid; place-items: center; font-size: 13px;
+    }
+    .icon-btn:hover { background: #fff; transform: scale(1.08); }
+
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 70px 20px;
+      background: #fff; border: 2px dashed var(--line); border-radius: var(--radius);
+    }
+    .empty h3 { font-family: 'ZCOOL KuaiLe', cursive; font-size: 22px; margin: 14px 0 6px; color: #7a6256; }
+    .empty p { color: var(--ink-soft); margin: 0 0 22px; font-size: 14px; }
+
+    /* ---------- overlay / modals ---------- */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(90, 74, 66, .38);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+      padding: 24px; z-index: 50;
+    }
+    .overlay.show { display: flex; }
+
+    .panel {
+      background: var(--paper); border-radius: 26px; width: min(680px, 100%);
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 80px rgba(80, 55, 45, .25);
+      position: relative; animation: pop .25s ease;
+    }
+    @keyframes pop { from { transform: scale(.96) translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .panel-head {
+      padding: 26px 30px 18px; border-bottom: 1.5px dashed var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .panel-head h2 { margin: 0; font-family: 'ZCOOL KuaiLe', cursive; font-size: 24px; color: #6b554c; }
+    .close-btn {
+      border: none; background: #faf5f0; color: var(--ink-soft);
+      width: 34px; height: 34px; border-radius: 50%; font-size: 18px; flex: none;
+    }
+    .close-btn:hover { background: var(--pink); color: #7a3b3b; }
+    .panel-body { padding: 24px 30px 30px; }
+    .panel-foot { padding: 0 30px 28px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    /* detail */
+    .detail-hero {
+      width: 100%; max-height: 260px; object-fit: cover; border-radius: 16px;
+      background: #fffdf9; border: 1.5px dashed var(--line); display: block;
+    }
+    .detail-hero-empty {
+      height: 150px; border-radius: 16px; border: 1.5px dashed var(--line);
+      background: #fffdf9; display: grid; place-items: center; color: #cbb9ad; font-size: 13px;
+    }
+    .detail-title { font-size: 26px; font-weight: 800; margin: 20px 0 8px; }
+    .detail-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .section { margin-bottom: 18px; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 14px; color: #7a6256; margin-bottom: 8px;
+    }
+    .section-label .num {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--accent, var(--peach));
+      display: grid; place-items: center; font-size: 11px; color: #7a6256;
+    }
+    .section-content {
+      background: #fffbf6; border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 14px 16px; font-size: 14px; line-height: 1.85; white-space: pre-wrap;
+      word-break: break-word; min-height: 46px;
+    }
+    .section-content.empty-text { color: #c4b3a8; font-style: italic; }
+    .code-row { display: flex; align-items: center; gap: 10px; }
+    .code-link {
+      color: #d47575; text-decoration: none; word-break: break-all;
+      border-bottom: 1px dashed #f0b3b3;
+    }
+    .code-link:hover { color: #b85454; }
+
+    /* form */
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 7px; color: #7a6256; }
+    .field input[type=text], .field input[type=url], .field textarea {
+      width: 100%; border: 1.5px solid var(--line); border-radius: 12px;
+      padding: 11px 13px; background: #fffdf9; outline: none; transition: border .18s;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--pink); }
+    .field textarea { resize: vertical; min-height: 84px; line-height: 1.7; }
+    .field-hint { font-size: 11px; color: #bdaaa0; margin-top: 5px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .upload-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .upload-preview {
+      width: 92px; height: 72px; border-radius: 12px; border: 1.5px dashed var(--line);
+      background: #fffdf9; object-fit: cover; display: grid; place-items: center;
+      color: #cbb9ad; font-size: 11px; text-align: center; overflow: hidden;
+    }
+    .upload-preview img { width: 100%; height: 100%; object-fit: cover; }
+    input[type=file] { display: none; }
+
+    .notice {
+      padding: 14px 16px; border-radius: 14px; background: #fff8ec;
+      border: 1.5px solid var(--butter); font-size: 13px; line-height: 1.7; color: #8a7350;
+      margin-bottom: 20px;
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%) translateY(20px);
+      background: #6b554c; color: #fff; padding: 12px 22px; border-radius: 999px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 99;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .loading { text-align: center; padding: 70px 0; color: var(--ink-soft); font-size: 14px; }
+    .spinner {
+      width: 26px; height: 26px; border: 3px solid var(--line); border-top-color: var(--pink);
+      border-radius: 50%; margin: 0 auto 14px; animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer { text-align: center; color: #c4b3a8; font-size: 12px; padding: 10px 0 40px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="toolbar" id="toolbar"></div>
+      <svg class="doodle doodle-1" width="62" height="52" viewBox="0 0 62 52" fill="none" aria-hidden="true">
+        <path d="M8 34c-6-1-8-9-3-12 2-1 4-1 6 0 1-8 12-11 17-5 5-5 15-1 15 7 7 0 10 8 5 12H10c-1 0-2-1-2-2z" stroke="#ffb3b3" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M20 42l3-4 3 4M38 42l3-4 3 4" stroke="#ffd9b7" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <svg class="doodle doodle-2" width="58" height="58" viewBox="0 0 58 58" fill="none" aria-hidden="true">
+        <path d="M29 6l4.5 13.5L47 24l-13.5 4.5L29 42l-4.5-13.5L11 24l13.5-4.5L29 6z" stroke="#bfe4d3" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="46" cy="45" r="3" stroke="#d8c8f0" stroke-width="2.5"/>
+      </svg>
+      <div class="brand-mark">✿ &nbsp; A LITTLE CORNER OF IDEAS</div>
+      <h1>我的设计小屋<span class="dot">.</span></h1>
+      <p class="subtitle">把每一个灵感，都妥善收藏起来呀 ~</p>
+    </header>
+
+    <div class="board-head">
+      <h2>灵感陈列架</h2>
+      <span class="count" id="count"></span>
+      <span id="sortHint" class="move-hint" style="display:none">✦ 拖动卡片可调整顺序</span>
+    </div>
+
+    <main class="grid" id="grid">
+      <div class="loading"><div class="spinner"></div>正在整理小屋…</div>
+    </main>
+
+    <footer>用爱整理的小小设计角落 · 内容可随时编辑</footer>
+  </div>
+
+  <div class="overlay" id="detailOverlay">
+    <div class="panel" role="dialog" aria-modal="true">
+      <div class="panel-head">
+        <h2>项目详情</h2>
+        <button class="close-btn" data-close="detailOverlay" aria-label="关闭">×</button>
+      </div>
+      <div class="panel-body" id="detailBody"></div>
+      <div class="panel-foot" id="detailFoot"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="formOverlay">
+    <div class="panel" role="dialog" aria-modal="true">
+      <div class="panel-head">
+        <h2 id="formTitle">新增项目</h2>
+        <button class="close-btn" data-close="formOverlay" aria-label="关闭">×</button>
+      </div>
+      <form id="projectForm">
+        <div class="panel-body">
+          <div class="notice">小提示：图片会自动压缩后保存在云端，刷新和换设备都还在。内容以后随时可以回来修改。</div>
+          <div class="two-col">
+            <div class="field">
+              <label for="f-title">项目名称 *</label>
+              <input id="f-title" type="text" maxlength="80" required placeholder="例如：暖冬插画系列" />
+            </div>
+            <div class="field">
+              <label for="f-category">小标签</label>
+              <input id="f-category" type="text" maxlength="30" placeholder="例如：插画 / 品牌 / 网页" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-summary">一句话简介</label>
+            <input id="f-summary" type="text" maxlength="160" placeholder="会显示在卡片上" />
+          </div>
+          <div class="field">
+            <label>封面图片</label>
+            <div class="upload-row">
+              <div class="upload-preview" id="uploadPreview">暂无图片</div>
+              <div>
+                <label class="btn btn-ghost btn-sm" for="f-image" style="margin:0">选择图片</label>
+                <input id="f-image" type="file" accept="image/*" />
+                <button type="button" class="btn btn-ghost btn-sm" id="clearImage" style="margin-left:8px">清除</button>
+              </div>
+            </div>
+            <div class="field-hint">支持 JPG / PNG / WEBP，会自动压缩；也可以留空，之后再补。</div>
+          </div>
+          <div class="field">
+            <label for="f-description">① 项目描述</label>
+            <textarea id="f-description" placeholder="这个项目是做什么的？用了什么风格和方法？"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-journey">② 当时的心路历程</label>
+            <textarea id="f-journey" placeholder="做的时候在想什么、遇到什么、有什么小故事…"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-code">③ 代码地址</label>
+            <input id="f-code" type="url" placeholder="https://github.com/..." />
+          </div>
+          <div class="field">
+            <label for="f-notes">④ 注解</label>
+            <textarea id="f-notes" placeholder="补充说明、灵感来源、想记住的细节…"></textarea>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <button type="button" class="btn btn-ghost" data-close="formOverlay">取消</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">保存项目</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="confirmOverlay">
+    <div class="panel" style="width:min(420px,100%)" role="alertdialog" aria-modal="true">
+      <div class="panel-head"><h2>再确认一下</h2></div>
+      <div class="panel-body"><p id="confirmText" style="line-height:1.8;margin:0"></p></div>
+      <div class="panel-foot">
+        <button class="btn btn-ghost" data-close="confirmOverlay">取消</button>
+        <button class="btn btn-danger" id="confirmDelete">确定删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="loginOverlay">
+    <div class="panel" style="width:min(420px,100%)" role="dialog" aria-modal="true">
+      <div class="panel-head">
+        <h2>小屋主人登录</h2>
+        <button class="close-btn" data-close="loginOverlay" aria-label="关闭">×</button>
+      </div>
+      <form id="loginForm">
+        <div class="panel-body">
+          <div class="notice">只有小屋主人可以编辑内容，输入账号密码即可。</div>
+          <div class="field">
+            <label for="l-user">账号</label>
+            <input id="l-user" type="text" autocomplete="username" required placeholder="请输入账号" />
+          </div>
+          <div class="field">
+            <label for="l-pass">密码</label>
+            <input id="l-pass" type="password" autocomplete="current-password" required placeholder="请输入密码" />
+          </div>
+          <p id="loginError" style="color:#c96b6b;font-size:13px;min-height:18px;margin:0"></p>
+        </div>
+        <div class="panel-foot">
+          <button type="button" class="btn btn-ghost" data-close="loginOverlay">取消</button>
+          <button type="submit" class="btn btn-primary">登录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="seed-data.js"></script>
+  <script>
+    const STORAGE_KEY = 'design_house_projects_v1';
+
+    // ====== 小屋主人账号（轻量校验，控制编辑入口） ======
+    const OWNER_USER = 'mingchaowang';
+    const OWNER_PASS = '1028wmcc';
+    const AUTH_KEY = 'design_house_owner';
+    const $ = (s) => document.querySelector(s);
+    const grid = $('#grid');
+    const toolbar = $('#toolbar');
+    const toastEl = $('#toast');
+    let loggedIn = sessionStorage.getItem(AUTH_KEY) === 'yes';
+    let projects = [];
+    let currentId = null;
+    let pendingDeleteId = null;
+    let pendingImage = '';
+
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const safeUrl = (u) => { try { const x = new URL(u); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : ''; } catch { return ''; } };
+    const fmtDate = (v) => { try { const d = new Date(v); return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; } catch { return ''; } };
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function open(id) { document.getElementById(id).classList.add('show'); }
+    function close(id) { document.getElementById(id).classList.remove('show'); }
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-close]');
+      if (t) close(t.dataset.close);
+      if (e.target.classList.contains('overlay')) close(e.target.id);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay.show').forEach(o => close(o.id)); });
+
+    // ====== 账号密码登录（仅控制页面上的编辑入口） ======
+    $('#loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = $('#l-user').value.trim();
+      const p = $('#l-pass').value;
+      if (u === OWNER_USER && p === OWNER_PASS) {
+        loggedIn = true;
+        sessionStorage.setItem(AUTH_KEY, 'yes');
+        $('#l-pass').value = '';
+        $('#loginError').textContent = '';
+        close('loginOverlay');
+        renderToolbar();
+        toast('欢迎回来 ~');
+      } else {
+        $('#loginError').textContent = '账号或密码不正确，再试一次';
+      }
+    });
+
+    function renderToolbar() {
+      if (!loggedIn) {
+        toolbar.innerHTML = `<button class="btn btn-ghost btn-sm" id="loginBtn">登录以编辑</button>`;
+        $('#loginBtn').onclick = () => { $('#loginError').textContent = ''; open('loginOverlay'); };
+      } else {
+        toolbar.innerHTML = `
+          <span class="user-chip">小屋主人</span>
+          <button class="btn btn-primary btn-sm" id="addBtn">＋ 添加项目</button>
+          <button class="btn btn-ghost btn-sm" id="exportBtn">导出数据</button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn">退出</button>`;
+        $('#addBtn').onclick = () => openForm(null);
+        $('#exportBtn').onclick = exportData;
+        $('#logoutBtn').onclick = () => {
+          loggedIn = false;
+          sessionStorage.removeItem(AUTH_KEY);
+          renderToolbar();
+          toast('已退出登录');
+        };
+      }
+      render();
+    }
+
+    // ====== 导出数据：生成 seed-data.js，用于更新线上初始内容 ======
+    function exportData() {
+      const js = 'window.SEED_PROJECTS = ' + JSON.stringify(projects, null, 2) + ';\n';
+      const blob = new Blob([js], { type: 'text/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'seed-data.js';
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('已导出 seed-data.js，替换站点同名文件后重新部署即可让所有人看到更新');
+    }
+
+    // ====== 数据读写（浏览器本地存储） ======
+    function loadProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
+      } catch (e) {}
+      return (window.SEED_PROJECTS || []).map(p => ({ ...p }));
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        return true;
+      } catch (e) {
+        toast('保存失败：浏览器存储空间可能已满');
+        return false;
+      }
+    }
+
+    async function load() {
+      projects = loadProjects();
+      render();
+    }
+
+    async function saveOrder() {
+      if (!persist()) throw new Error('保存失败');
+    }
+
+    let dragId = null;
+    function enableDrag(card) {
+      if (!loggedIn) return;
+      card.draggable = true;
+      card.addEventListener('dragstart', e => {
+        dragId = card.dataset.id;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', dragId);
+        setTimeout(() => card.classList.add('sorting'), 0);
+      });
+      card.addEventListener('dragend', () => { card.classList.remove('sorting'); dragId = null; });
+      card.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+      card.addEventListener('drop', async e => {
+        e.preventDefault();
+        const targetId = card.dataset.id;
+        if (!dragId || dragId === targetId) return;
+        const from = projects.findIndex(p => String(p.id) === dragId);
+        const to = projects.findIndex(p => String(p.id) === targetId);
+        if (from < 0 || to < 0) return;
+        const [moved] = projects.splice(from, 1);
+        projects.splice(to, 0, moved);
+        render();
+        try { await saveOrder(); toast('顺序已保存'); }
+        catch (err) { toast(err.message || '排序保存失败'); await load(); }
+      });
+    }
+
+    function render() {
+      $('#count').textContent = projects.length ? `共 ${projects.length} 个项目` : '';
+      $('#sortHint').style.display = (loggedIn && projects.length > 1) ? 'inline' : 'none';
+      if (!projects.length) {
+        grid.innerHTML = `<div class="empty">
+          <svg width="90" height="70" viewBox="0 0 90 70" fill="none" aria-hidden="true">
+            <path d="M10 30c0-8 7-14 15-14h9l6-8h10l6 8h9c8 0 15 6 15 14v22c0 5-4 9-9 9H19c-5 0-9-4-9-9V30z" stroke="#ffc9c9" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M45 30v18M36 39h18" stroke="#ffd9b7" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3>小屋还空着呢</h3>
+          <p>${loggedIn ? '点右上角的「添加项目」，放入第一个灵感吧' : '登录后就可以添加项目啦'}</p>
+          ${loggedIn ? '<button class="btn btn-primary" onclick="document.getElementById(\'addBtn\')?.click()">＋ 添加第一个项目</button>' : ''}
+        </div>`;
+        return;
+      }
+      grid.innerHTML = projects.map(p => `
+        <article class="card" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="查看 ${esc(p.title)}">
+          ${loggedIn ? `<div class="card-owner-actions">
+            <button class="icon-btn" data-act="edit" title="编辑">✎</button>
+            <button class="icon-btn" data-act="delete" title="删除">×</button>
+          </div>` : ''}
+          <div class="card-cover">${cardCover(p)}</div>
+          <div class="card-body">
+            <p class="card-summary">${esc(p.summary || p.description || '还没有写简介，点进去看看吧～')}</p>
+            <div class="card-foot">
+              <span class="tag">${esc(p.category || '灵感')}</span>
+            </div>
+          </div>
+        </article>`).join('');
+
+      grid.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', e => {
+          const act = e.target.closest('[data-act]');
+          const p = projects.find(x => String(x.id) === card.dataset.id);
+          if (!p) return;
+          if (act) { e.stopPropagation(); if (act.dataset.act === 'edit') openForm(p); else askDelete(p); return; }
+          openDetail(p);
+        });
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const p = projects.find(x => String(x.id) === card.dataset.id); if (p) openDetail(p); } });
+        enableDrag(card);
+      });
+    }
+
+    function sectionBlock(n, label, value, isLink) {
+      const v = String(value || '').trim();
+      let content;
+      if (isLink) {
+        const u = safeUrl(v);
+        content = u ? `<a class="code-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>` : `<span class="empty-text">${v ? esc(v) + '（请填写完整网址）' : '还没有填写'}</span>`;
+      } else {
+        content = v ? esc(v) : '<span class="empty-text">还没有填写，以后再补充～</span>';
+      }
+      return `<div class="section"><div class="section-label"><span class="num">${n}</span>${label}</div><div class="section-content${v ? '' : ' empty-text'}">${content}</div></div>`;
+    }
+
+    function openDetail(p) {
+      currentId = p.id;
+      const cover = p.image_data && (/^data:image\//.test(p.image_data) || safeUrl(p.image_data))
+        ? `<img class="detail-hero" src="${esc(p.image_data)}" alt="${esc(p.title)}" />`
+        : `<div class="detail-hero-empty">这里还没有图片，之后可以编辑补上</div>`;
+      $('#detailBody').innerHTML = `${cover}
+        <h3 class="detail-title">${esc(p.title)}</h3>
+        <div class="detail-meta"><span class="tag">${esc(p.category || '灵感')}</span><span class="date">记录于 ${fmtDate(p.created_at)}</span></div>
+        ${sectionBlock(1, '项目描述', p.description)}
+        ${sectionBlock(2, '当时的心路历程', p.journey)}
+        ${sectionBlock(3, '代码地址', p.code_url, true)}
+        ${sectionBlock(4, '注解', p.notes)}`;
+      $('#detailFoot').innerHTML = loggedIn
+        ? `<button class="btn btn-danger" id="dDel">删除</button><button class="btn btn-primary" id="dEdit">编辑内容</button>`
+        : '';
+      if (loggedIn) {
+        $('#dEdit').onclick = () => { close('detailOverlay'); openForm(p); };
+        $('#dDel').onclick = () => { close('detailOverlay'); askDelete(p); };
+      }
+      open('detailOverlay');
+    }
+
+    function setPreview(src) {
+      pendingImage = src || '';
+      $('#uploadPreview').innerHTML = src ? `<img src="${esc(src)}" alt="图片预览" />` : '暂无图片';
+    }
+
+    function openForm(p) {
+      $('#formTitle').textContent = p ? '编辑项目' : '新增项目';
+      $('#saveBtn').textContent = p ? '保存修改' : '保存项目';
+      $('#projectForm').dataset.id = p ? p.id : '';
+      $('#f-title').value = p ? p.title || '' : '';
+      $('#f-category').value = p ? p.category || '' : '';
+      $('#f-summary').value = p ? p.summary || '' : '';
+      $('#f-description').value = p ? p.description || '' : '';
+      $('#f-journey').value = p ? p.journey || '' : '';
+      $('#f-code').value = p ? p.code_url || '' : '';
+      $('#f-notes').value = p ? p.notes || '' : '';
+      $('#f-image').value = '';
+      setPreview(p ? p.image_data : '');
+      open('formOverlay');
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('读取图片失败'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('图片格式不支持'));
+          img.onload = () => {
+            const maxSide = 1280;
+            let { width, height } = img;
+            const scale = Math.min(1, maxSide / Math.max(width, height));
+            width = Math.round(width * scale); height = Math.round(height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = width; canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    $('#f-image').addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (!f.type.startsWith('image/')) { toast('请选择图片文件'); return; }
+      if (f.size > 12 * 1024 * 1024) { toast('图片太大啦，请选择 12MB 以内'); return; }
+      try { setPreview(await compressImage(f)); toast('图片已就绪'); }
+      catch (err) { toast(err.message || '图片处理失败'); }
+    });
+    $('#clearImage').onclick = () => { $('#f-image').value = ''; setPreview(''); };
+
+    $('#projectForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!loggedIn) { toast('请先登录'); return; }
+      const id = $('#projectForm').dataset.id;
+      const payload = {
+        title: $('#f-title').value.trim(),
+        category: $('#f-category').value.trim(),
+        summary: $('#f-summary').value.trim(),
+        description: $('#f-description').value.trim(),
+        journey: $('#f-journey').value.trim(),
+        code_url: $('#f-code').value.trim(),
+        notes: $('#f-notes').value.trim(),
+        image_data: pendingImage
+      };
+      if (!payload.title) { toast('请填写项目名称'); return; }
+      const btn = $('#saveBtn'); btn.disabled = true; btn.textContent = '保存中…';
+      try {
+        if (id) {
+          const idx = projects.findIndex(p => String(p.id) === String(id));
+          if (idx < 0) throw new Error('项目不存在');
+          projects[idx] = { ...projects[idx], ...payload, updated_at: new Date().toISOString() };
+        } else {
+          const newId = projects.length ? Math.max(...projects.map(p => Number(p.id) || 0)) + 1 : 1;
+          projects.push({ ...payload, id: newId, sort_order: projects.length, created_at: new Date().toISOString() });
+        }
+        if (!persist()) throw new Error('保存失败');
+        close('formOverlay');
+        toast(id ? '修改已保存' : '项目已添加');
+        await load();
+      } catch (err) { toast(err.message || '保存失败，请重试'); }
+      finally { btn.disabled = false; btn.textContent = id ? '保存修改' : '保存项目'; }
+    });
+
+    function askDelete(p) {
+      pendingDeleteId = p.id;
+      $('#confirmText').innerHTML = `确定要删除「${esc(p.title)}」吗？<br/>删除后无法恢复哦。`;
+      open('confirmOverlay');
+    }
+
+    $('#confirmDelete').onclick = async () => {
+      if (!pendingDeleteId) return;
+      const btn = $('#confirmDelete'); btn.disabled = true;
+      const before = projects.length;
+      projects = projects.filter(p => String(p.id) !== String(pendingDeleteId));
+      btn.disabled = false;
+      if (projects.length === before) { toast('删除失败，项目不存在'); return; }
+      if (!persist()) { await load(); return; }
+      pendingDeleteId = null; close('confirmOverlay'); toast('已删除'); await load();
+    };
+
+    // ====== 启动 ======
+    (async function start() {
+      renderToolbar();
+      await load();
+    })();
+  </script>
+</body>
+</html>
